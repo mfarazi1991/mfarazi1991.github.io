@@ -4,7 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mohammad Farazi</title>
-<meta name="description" content="Mohammad Farazi, AI engineer working on multi-agent systems, driving VLAs, and geometric deep learning.">
+<meta name="description" content="Mohammad Farazi, AI engineer at Volkswagen Group of America building multimodal agents for HMI testing and post-training of vision-language-action models for driving. Ph.D. in geometric deep learning from ASU.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Mohammad Farazi">
+<meta property="og:description" content="AI engineer at Volkswagen Group of America: multimodal agents for HMI testing, post-training of driving VLAs, and 3D geometric deep learning.">
+<meta property="og:url" content="https://mfarazi1991.github.io/">
+<meta property="og:image" content="https://mfarazi1991.github.io/images/hier-mesh-transformer.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230E1726'/%3E%3Cpath d='M6 25 16 6l10 19Z M16 6v19 M6 25l10-7 10 7' fill='none' stroke='%238FB0FF' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Serif:wght@400;500&display=swap" rel="stylesheet">
@@ -16,7 +23,7 @@
     --rule: #E3E6EC;
     --accent: #2D5BD7;
     --mesh: #9AA8C0;
-    --todo: #B4561F;
+    --now: #1E9E5A;
     --serif: "IBM Plex Serif", Georgia, serif;
     --sans: "IBM Plex Sans", system-ui, sans-serif;
   }
@@ -50,6 +57,15 @@
   }
   .hero .role { font-size: 20px; color: var(--muted); margin: 0 0 22px; max-width: 34em; }
   .hero .bio { max-width: 36em; margin: 0 0 26px; }
+  .status {
+    display: inline-flex; align-items: center; gap: 10px; margin: 0 0 18px; padding: 6px 14px 6px 10px;
+    border: 1px solid #CDEBD9; background: #F0FAF4; border-radius: 999px; font-size: 14px; color: #1F4D33;
+  }
+  .status b { color: var(--now); font-weight: 600; }
+  .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--now); position: relative; flex: none; }
+  .dot::after { content: ""; position: absolute; inset: -4px; border-radius: 50%; border: 2px solid var(--now); opacity: 0; animation: ping 2s ease-out infinite; }
+  @keyframes ping { 0% { transform: scale(.5); opacity: .8; } 100% { transform: scale(1.6); opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) { .dot::after, .kg-node .pulse, .kg-edge.live { animation: none !important; } }
   .links { display: flex; flex-wrap: wrap; gap: 8px 22px; margin: 0; padding: 0; list-style: none; font-weight: 500; }
   #mesh { width: 100%; aspect-ratio: 1 / 1; display: block; }
 
@@ -94,6 +110,11 @@
   .tag { color: var(--accent); font-weight: 600; }
   .pub-links { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 15px; font-weight: 500; }
   .note { color: var(--muted); font-size: 15px; }
+  .more-pubs { list-style: none; margin: 0; padding: 0; }
+  .more-pubs li { margin: 0 0 14px; font-size: 15.5px; line-height: 1.5; }
+  .more-pubs a { font-weight: 500; }
+  .more-pubs .authors { color: var(--muted); font-size: 14.5px; }
+  .more-pubs .authors b { color: var(--ink); font-weight: 600; }
 
 
   /* ---------- Knowledge graph ---------- */
@@ -165,6 +186,32 @@
   .kg-legend { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 14px; font-size: 13px; color: #A9B4C8; }
   .kg-legend span::before { content: ""; display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: var(--lc); margin-right: 7px; vertical-align: 0; }
   .kg-legend .ring::before { background: transparent; border: 2px solid #E7ECF5; width: 7px; height: 7px; }
+  .kg-legend .nowl::before { background: #5BE38F; box-shadow: 0 0 0 3px rgba(91,227,143,.25); }
+
+  /* "Now" markers in the graph */
+  .kg-node .pulse { fill: none; stroke: #5BE38F; stroke-width: 1.5; transform-box: fill-box; transform-origin: center; animation: kgping 2.4s ease-out infinite; }
+  @keyframes kgping { 0% { transform: scale(.7); opacity: .9; } 100% { transform: scale(1.9); opacity: 0; } }
+  .kg-node .nowtag { font: 700 10px/1 var(--sans) !important; letter-spacing: .08em; fill: #5BE38F !important; opacity: 1 !important; }
+  .kg-edge.live { stroke: rgba(91,227,143,.45); stroke-dasharray: 4 6; animation: flow 1.2s linear infinite; }
+  @keyframes flow { to { stroke-dashoffset: -20; } }
+
+  /* Path strip: where I've been, ending at "now" */
+  .kg-path { list-style: none; margin: 0 0 18px; padding: 0; display: flex; gap: 0; overflow-x: auto; }
+  .kg-path li { flex: 1 1 0; min-width: 128px; position: relative; padding: 14px 12px 0 0; }
+  .kg-path li::before { content: ""; position: absolute; top: 4px; left: 0; right: 0; height: 2px; background: rgba(255,255,255,.14); }
+  .kg-path li::after { content: ""; position: absolute; top: 0; left: 0; width: 10px; height: 10px; border-radius: 50%; background: #0E1726; border: 2px solid #A9B4C8; box-sizing: border-box; }
+  .kg-path li.here::before { background: linear-gradient(90deg, #5BE38F, rgba(91,227,143,0)); }
+  .kg-path li.here::after { background: #5BE38F; border-color: #5BE38F; box-shadow: 0 0 0 5px rgba(91,227,143,.2); }
+  .kg-path button, .kg-path .stop { display: block; text-align: left; background: none; border: 0; padding: 4px 0; color: #E7ECF5; font: 600 14px/1.3 var(--sans); cursor: pointer; }
+  .kg-path .stop { cursor: default; }
+  .kg-path button:hover { color: #8FB0FF; }
+  .kg-path button:focus-visible { outline: 2px solid #8FB0FF; outline-offset: 2px; }
+  .kg-path small { display: block; font: 400 12.5px/1.3 var(--sans); color: #A9B4C8; }
+  .kg-path .here small { color: #5BE38F; font-weight: 600; }
+  .kg-panel .now-list { margin: 0 0 14px; padding: 0; list-style: none; }
+  .kg-panel .now-list li { padding: 0 0 8px 16px; position: relative; color: #D5DCEA; font-size: 14.5px; line-height: 1.45; }
+  .kg-panel .now-list li::before { content: ""; position: absolute; left: 0; top: 7px; width: 7px; height: 7px; border-radius: 50%; background: #5BE38F; }
+  .kg-panel .badge { display: inline-block; margin-left: 8px; padding: 2px 7px; border-radius: 999px; background: rgba(91,227,143,.15); color: #5BE38F; font: 700 11px/1.4 var(--sans); letter-spacing: .06em; vertical-align: 2px; }
 
   @media (max-width: 900px) {
     .kg-stage { grid-template-columns: 1fr; }
@@ -174,11 +221,8 @@
 
   footer { padding: 36px 0 56px; color: var(--muted); font-size: 14px; }
 
-  /* Placeholders: dashed and orange so nothing unfinished ships by accident.
-     Delete the class once the real content is in. */
-  .todo { color: var(--todo); border-bottom: 1px dashed var(--todo); }
-  a.todo { text-decoration: none; }
-  .thumb.todo { border: 1px dashed var(--todo); color: var(--todo); }
+  .now .tech { font-size: 14px; color: var(--muted); margin-top: 6px; }
+  .now h3 .live { font: 600 12px/1 var(--sans); color: var(--now); background: #F0FAF4; border: 1px solid #CDEBD9; border-radius: 999px; padding: 3px 8px; margin-left: 8px; vertical-align: 2px; }
 
   @media (max-width: 760px) {
     .hero { grid-template-columns: 1fr; padding-top: 44px; gap: 8px; }
@@ -196,20 +240,20 @@
 
   <header class="hero">
     <div>
+      <p class="status"><span class="dot" aria-hidden="true"></span><span><b>Now</b> · AI Engineer, Volkswagen Group of America · Belmont, California</span></p>
       <h1>Mohammad Farazi</h1>
-      <p class="role">AI engineer at Volkswagen Group of America, working on multi-agent systems and end-to-end driving models.</p>
+      <p class="role">I build multimodal agents that test in-car software and post-train vision-language-action models for end-to-end driving.</p>
       <p class="bio">
-        I build agents that test in-vehicle software and train vision-language-action models that drive.
+        At Volkswagen’s Innovation and Engineering Center in California, I work on a multimodal agentic framework for testing
+        in-vehicle HMI software, and I lead the reinforcement-learning post-training of an end-to-end driving model.
         Before that, I did a Ph.D. at Arizona State University on deep learning for 3D meshes and graphs,
         which is still how I think about most problems.
-        <span class="todo">[Add 1–2 sentences in your own voice: what you care about, what you want to work on next.]</span>
       </p>
       <ul class="links">
         <li><a href="mailto:mohammad.farazi1991@gmail.com">Email</a></li>
         <li><a href="https://scholar.google.com/citations?user=lHa5pY4AAAAJ&amp;hl=en">Google Scholar</a></li>
         <li><a href="https://github.com/mfarazi1991">GitHub</a></li>
         <li><a href="https://linkedin.com/in/mohammad-farazi/">LinkedIn</a></li>
-        <li><a href="#" class="todo">CV (PDF)</a></li>
       </ul>
     </div>
     <!-- Rotating wireframe torus: a nod to the mesh work. Static if the visitor prefers reduced motion. -->
@@ -223,15 +267,24 @@
         <div class="kg-head">
           <div>
             <h2 id="kg-title">Map of my work</h2>
-            <p>Papers, projects, and places, connected by what they share. Select anything to see how it links to the rest. Drag nodes to rearrange.</p>
+            <p>Where I’ve been, what I’m doing now, and how it connects. Green marks current work. Select anything to see its links, or drag nodes to rearrange.</p>
           </div>
           <div class="kg-filters" role="group" aria-label="Show">
+            <button type="button" data-f="now" aria-pressed="false">Right now</button>
             <button type="button" data-f="all" aria-pressed="true">Everything</button>
             <button type="button" data-f="paper" aria-pressed="false">Papers</button>
             <button type="button" data-f="project" aria-pressed="false">Projects</button>
             <button type="button" data-f="place" aria-pressed="false">Places</button>
           </div>
         </div>
+        <ol class="kg-path" aria-label="Where I’ve been, in order">
+          <li><span class="stop">Tehran<small>B.Sc. 2014 · M.Sc. 2017</small></span></li>
+          <li><button type="button" data-id="asu">Arizona State<small>Ph.D. · 2019 – 2025</small></button></li>
+          <li><button type="button" data-id="radius">RadiusAI<small>Intern · 2022</small></button></li>
+          <li><button type="button" data-id="zendar">Zendar<small>Intern · 2023</small></button></li>
+          <li><button type="button" data-id="plus">PlusAI<small>Intern · 2024</small></button></li>
+          <li class="here"><button type="button" data-id="vw" aria-current="step">Volkswagen<small>Now · Belmont, CA</small></button></li>
+        </ol>
         <div class="kg-stage">
           <div class="kg-canvas-wrap">
             <canvas id="kg-bg" aria-hidden="true"></canvas>
@@ -242,9 +295,10 @@
         <div class="kg-legend" aria-hidden="true">
           <span style="--lc:#6E95FF">Geometric deep learning</span>
           <span style="--lc:#3CC7B5">3D perception</span>
-          <span style="--lc:#B08CFF">Post-training and RL</span>
+          <span style="--lc:#B08CFF">Post-training</span>
           <span style="--lc:#F2B45C">Agents</span>
           <span class="ring">Places</span>
+          <span class="nowl">Now</span>
         </div>
       </div>
     </section>
@@ -255,27 +309,27 @@
       <div class="body">
         <ul class="now">
           <li>
-            <h3>RL for an end-to-end driving model</h3>
-            <p>Training a driving VLA with flow-matching action heads, then fine-tuning it with RL.
-              <span class="todo">[What problem it solves, what you found, a result you can share publicly.]</span></p>
+            <h3>Post-training a vision-language-action model for end-to-end driving <span class="live">Now</span></h3>
+            <p>I lead the reinforcement-learning post-training of Volkswagen’s in-house vision-language-action (VLA) driving policy,
+              and I contribute to the stages that come before it: curating driving data and supervised fine-tuning.
+              Imitation learning teaches the policy to reproduce logged human trajectories; reinforcement learning then optimizes it
+              directly for closed-loop driving outcomes. That second stage matters most in rare, safety-critical scenarios that are
+              under-represented in demonstration data.</p>
             <figure class="wide">
-              <img src="images/driving.svg" alt="Top-down road scene: the imitation-learning path drifts toward a stopped car, the RL path changes lanes around it">
-              <figcaption>The long-tail case RL helps with: imitation learning (dashed) heads into a stopped car, the RL policy (blue) changes lanes. <span class="todo">[Swap for a real render from your Gaussian Splatting sim when you can share one.]</span></figcaption>
+              <img src="images/driving.svg" alt="Illustration of a top-down road scene: the imitation-learning path drifts toward a stopped car, the reinforcement-learned path changes lanes around it">
+              <figcaption>Illustration of the kind of long-tail case post-training targets: the imitation-learned policy (dashed) heads into a stopped car, while the reinforcement-learned policy (blue) changes lanes.</figcaption>
             </figure>
           </li>
           <li>
-            <h3>Agents that test in-car software</h3>
-            <p>A multi-agent system that drives infotainment UIs the way a test engineer would, now used across five VW Group brands.
-              <span class="todo">[Your part: harness, context engineering, grounding model training. What’s hard about it.]</span></p>
+            <h3>A multimodal agentic framework for HMI testing <span class="live">Now</span></h3>
+            <p>Agents that test in-vehicle infotainment (HMI) software the way a test engineer would: they read the screen, plan the
+              next step, act on the interface, and check the result. I work on the vision-language models behind the agents and on the
+              data and evaluation that keep them reliable. The framework is now used across several Volkswagen Group brands.</p>
           </li>
           <li>
-            <h3>Closed-loop simulation from real drives</h3>
-            <p>Rebuilding real scenes with camera and LiDAR Gaussian Splatting so the driving model can be tested in closed loop.
-              <span class="todo">[Optional: a short clip or image would go well here.]</span></p>
-          </li>
-          <li>
-            <h3 class="todo">[Side project or open-source work]</h3>
-            <p class="todo">[One or two lines and a link.]</p>
+            <h3>Closed-loop simulation from real drives <span class="live">Now</span></h3>
+            <p>Reconstructing real drives as photorealistic multi-sensor 3D scenes with Gaussian Splatting, so driving policies
+              can be evaluated in closed loop on safety-critical scenarios instead of only on logged data.</p>
           </li>
         </ul>
       </div>
@@ -285,7 +339,6 @@
       <h2>News</h2>
       <div class="body">
         <ul class="news">
-          <li><time class="todo">[Mon 2026]</time><span class="todo">[Latest news: a talk, a release, a paper.]</span></li>
           <li><time datetime="2026-04">Apr 2026</time><span>Posted <a href="https://arxiv.org/abs/2604.05215">hierarchical mesh transformers for brain-structure analysis</a> on arXiv.</span></li>
           <li><time datetime="2025-03">Mar 2025</time><span>Finished my Ph.D. and joined Volkswagen Group of America as an AI engineer.</span></li>
           <li><time datetime="2025-02">Feb 2025</time><span><em>A Recipe for Geometry-Aware 3D Mesh Transformers</em> at WACV 2025.</span></li>
@@ -299,63 +352,60 @@
       <div class="body">
         <p class="note">* equal contribution. Full list on <a href="https://scholar.google.com/citations?user=lHa5pY4AAAAJ&amp;hl=en">Google Scholar</a>.</p>
 
-        <!-- For each paper: drop a figure into images/ and replace the .thumb placeholder with <img src="images/name.png" alt="...">.
-             Replace href="#" on links you have; delete links you don't. -->
-
-        <p class="year">In preparation</p>
+        <p class="year">Under review</p>
         <article class="pub">
-          <div class="thumb"><img src="images/driving.svg" alt="Illustration: an RL-trained driving policy changes lanes around a stopped car"></div>
+          <div class="thumb"><img src="images/octencoder-octree.jpg" alt="Octree representation of a brain mesh: nested cubes that adapt to the shape" loading="lazy"></div>
           <div>
-            <h3 class="todo">[Working title: RL fine-tuning of a flow-matching driving VLA]</h3>
-            <p class="authors"><b>Farazi M</b>, <span class="todo">[co-authors]</span></p>
-            <p class="venue"><em>In preparation</em></p>
-            <p class="note todo">[One line on what the paper shows. Only what VW lets you say before it’s out.]</p>
+            <h3>OctEncoder: Simplex-Aware Octree Transformer Pretraining for Heterogeneous Medical Meshes</h3>
+            <p class="authors"><b>Farazi M</b>, Wang Y</p>
+            <p class="venue"><em>Under review</em></p>
+            <p class="note">Octree-guided transformer with masked-autoencoder pretraining that works on both tetrahedral and triangular meshes, at much lower compute.</p>
           </div>
         </article>
 
         <p class="year">2026</p>
         <article class="pub">
-          <div class="thumb"><img src="https://arxiv.org/html/2604.05215v1/final_figs/pipeline.png" alt="Framework overview: masked-autoencoder pretraining, then downstream tasks" loading="lazy"></div>
+          <div class="thumb"><img src="images/hier-mesh-transformer.jpg" alt="Framework overview: masked-autoencoder pretraining, then downstream tasks" loading="lazy"></div>
           <div>
             <h3>Hierarchical Mesh Transformers with Topology-Guided Pretraining for Morphometric Analysis of Brain Structures</h3>
             <p class="authors">Xiong Y*, <b>Farazi M*</b>, Chen Y, Zhu W, Dong X, et al.</p>
             <p class="venue"><em>arXiv preprint</em>, 2026</p>
-            <div class="pub-links"><a href="https://arxiv.org/abs/2604.05215">arXiv</a><a href="#" class="todo">Code</a></div>
+            <div class="pub-links"><a href="https://arxiv.org/abs/2604.05215">arXiv</a></div>
           </div>
         </article>
 
         <p class="year">2025</p>
         <article class="pub">
-          <div class="thumb"><img src="https://arxiv.org/html/2411.00164v1/humanbody.png" alt="Segmentation results on human body meshes" loading="lazy"></div>
+          <div class="thumb"><img src="images/mesh-transformer-recipe.jpg" alt="Segmentation results on human body meshes" loading="lazy"></div>
           <div>
             <h3>A Recipe for Geometry-Aware 3D Mesh Transformers</h3>
             <p class="authors"><b>Farazi M</b>, Wang Y</p>
             <p class="venue"><em>WACV 2025</em></p>
-            <div class="pub-links"><a href="https://mlanthology.org/wacv/2025/farazi2025wacv-recipe">Paper</a><a href="https://arxiv.org/abs/2411.00164">arXiv</a><a href="#" class="todo">Code</a></div>
+            <div class="pub-links"><a href="https://mlanthology.org/wacv/2025/farazi2025wacv-recipe">Paper</a><a href="https://arxiv.org/abs/2411.00164">arXiv</a></div>
           </div>
         </article>
         <article class="pub">
-          <div class="thumb todo">Figure</div>
+          <div class="thumb"><img src="images/alzheimers-tetmesh.jpg" alt="Architecture: landmarks on a cortical tetrahedral mesh feed TetCNN layers and a point transformer for classification" loading="lazy"></div>
           <div>
             <h3>Enhancing Alzheimer’s Diagnosis via Graph CNNs on Tetrahedral Meshes</h3>
-            <p class="authors">Chen Y*, <b>Farazi M*</b>, et al.</p>
+            <p class="authors">Chen Y*, <b>Farazi M*</b>, Yang Z, Fan Y, Ashton N, Reiman EM, Su Y, Wang Y</p>
             <p class="venue"><em>IPMI 2025</em></p>
-            <div class="pub-links"><a href="#" class="todo">Paper</a><a href="#" class="todo">Code</a></div>
+            <div class="pub-links"><a href="https://arxiv.org/abs/2503.05031">arXiv</a></div>
           </div>
         </article>
 
         <p class="year">2024</p>
         <article class="pub">
-          <div class="thumb"><img src="https://arxiv.org/html/2406.14896v1/Image/seg1.png" alt="Segmentation comparison on Synapse" loading="lazy"></div>
+          <div class="thumb"><img src="images/selfreg-unet.jpg" alt="Segmentation comparison on Synapse" loading="lazy"></div>
           <div>
             <h3>SelfReg-UNet: Self-Regularized UNet for Medical Image Segmentation</h3>
             <p class="authors">Zhu W, Chen X, Qiu P, <b>Farazi M</b>, et al.</p>
             <p class="venue"><em>MICCAI 2024</em></p>
-            <div class="pub-links"><a href="https://arxiv.org/abs/2406.14896">arXiv</a><a href="#" class="todo">Code</a></div>
+            <div class="pub-links"><a href="https://arxiv.org/abs/2406.14896">arXiv</a></div>
           </div>
         </article>
         <article class="pub">
-          <div class="thumb"><img src="https://arxiv.org/html/2409.01502v1/assets/teaser.png" alt="Generated human videos from a text prompt" loading="lazy"></div>
+          <div class="thumb"><img src="images/amg-video.jpg" alt="Generated human videos from a text prompt" loading="lazy"></div>
           <div>
             <h3>AMG: Avatar Motion Guided Video Generation</h3>
             <p class="authors">Yang Z, Shan M, <b>Farazi M</b>, Zhu W, Chen Y, Dong X, Wang Y</p>
@@ -366,40 +416,65 @@
 
         <p class="year">2023</p>
         <article class="pub">
-          <div class="thumb"><img src="https://arxiv.org/html/2302.03830v2/tet_gradss.png" alt="Grad-CAM regions on cortical tetrahedral meshes" loading="lazy"></div>
+          <div class="thumb"><img src="images/tetcnn.jpg" alt="Grad-CAM regions on cortical tetrahedral meshes" loading="lazy"></div>
           <div>
             <h3>TetCNN: Convolutional Neural Networks on Tetrahedral Meshes</h3>
             <p class="authors"><b>Farazi M</b>, Yang Z, Zhu W, Qiu P, Wang Y</p>
             <p class="venue"><em>IPMI 2023</em>, <span class="tag">oral</span></p>
-            <div class="pub-links"><a href="#" class="todo">Paper</a><a href="https://arxiv.org/abs/2302.03830">arXiv</a><a href="#" class="todo">Code</a></div>
+            <div class="pub-links"><a href="https://arxiv.org/abs/2302.03830">arXiv</a><a href="https://github.com/mfarazi1991/tetcnn">Code</a></div>
           </div>
         </article>
         <article class="pub">
-          <div class="thumb"><img src="https://arxiv.org/html/2210.09466v2/overal.png" alt="Dense correspondence between deformed shapes" loading="lazy"></div>
+          <div class="thumb"><img src="images/shape-correspondence.jpg" alt="Dense correspondence between deformed shapes" loading="lazy"></div>
           <div>
             <h3>Anisotropic Multi-Scale Graph Convolutional Network for Dense Shape Correspondence</h3>
             <p class="authors"><b>Farazi M</b>, Zhu W, Yang Z, Wang Y</p>
             <p class="venue"><em>WACV 2023</em></p>
-            <div class="pub-links"><a href="https://arxiv.org/abs/2210.09466">arXiv</a><a href="#" class="todo">Code</a></div>
+            <div class="pub-links"><a href="https://arxiv.org/abs/2210.09466">arXiv</a></div>
           </div>
         </article>
         <article class="pub">
-          <div class="thumb todo">Figure</div>
+          <div class="thumb"><img src="images/otre.jpg" alt="OTRE framework: an optimal-transport-guided generator enhances poor-quality retinal images, followed by regularization by enhancing" loading="lazy"></div>
           <div>
             <h3>OTRE: Optimal Transport Guided Unpaired Image-to-Image Translation</h3>
             <p class="authors">Zhu W*, Qiu P*, Dumitrascu O, Sobczak J, <b>Farazi M</b>, et al.</p>
             <p class="venue"><em>IPMI 2023</em></p>
-            <div class="pub-links"><a href="#" class="todo">Paper</a></div>
+            <div class="pub-links"><a href="https://arxiv.org/abs/2302.03003">arXiv</a></div>
           </div>
         </article>
-        <!-- TODO: older papers (e.g. ISBI 2020 on persistent brain networks) if you want them here -->
+        <article class="pub">
+          <div class="thumb"><img src="images/retinal-ot.jpg" alt="A low-quality retinal image and its enhanced versions at different training epochs" loading="lazy"></div>
+          <div>
+            <h3>Optimal Transport Guided Unsupervised Learning for Enhancing Low-Quality Retinal Images</h3>
+            <p class="authors">Zhu W, Qiu P, <b>Farazi M</b>, Nandakumar K, Dumitrascu OM, Wang Y</p>
+            <p class="venue"><em>ISBI 2023</em></p>
+            <div class="pub-links"><a href="https://arxiv.org/abs/2302.02991">arXiv</a><a href="https://doi.org/10.1109/ISBI53787.2023.10230719">Paper</a></div>
+          </div>
+        </article>
+
+        <p class="year">More publications</p>
+        <ul class="more-pubs">
+          <li><a href="https://doi.org/10.1109/ISBI56570.2024.10635797">Pre-Training Graph Attention Convolution for Brain Structural Imaging Biomarker Analysis and Its Application to Alzheimer’s Disease Pathology Identification</a><br>
+            <span class="authors">Yang Z, Su Y, Rouhi R, <b>Farazi M</b>, Zhu W, Chen Y, et al.</span> · <em>ISBI 2024</em></li>
+          <li><a href="https://doi.org/10.1109/ISBI45749.2020.9098716">A Univariate Persistent Brain Network Feature Based on the Aggregated Cost of Cycles from the Nested Filtration Networks</a><br>
+            <span class="authors"><b>Farazi M</b>, Zhan L, Lepore N, Thompson P, Wang Y</span> · <em>ISBI 2020</em></li>
+          <li><a href="https://doi.org/10.1109/JSEN.2020.2978395">Inexpensive RGB-D Sensors Performance Measurement in Pavement Data Collection, Part I</a>
+            and <a href="https://doi.org/10.1109/JSEN.2020.2985305">Part II</a><br>
+            <span class="authors">Mahmoudzadeh A, Firoozi Yeganeh S, <b>Farazi M</b>, Golroo A</span> · <em>IEEE Sensors Journal</em>, 2020</li>
+          <li><a href="https://doi.org/10.1109/PRIA.2017.7983030">Shape Analysis of Hippocampus in Temporal Lobe Epilepsy Using Signed Poisson Mapping</a><br>
+            <span class="authors"><b>Farazi M</b>, Soltanian-Zadeh H</span> · <em>IPRIA 2017</em></li>
+          <li><a href="https://doi.org/10.1109/IRANIANMVIP.2017.8342349">Lateralization and Prognosis of Temporal Lobe Epilepsy Patients by Shape Analysis of Hippocampus via Signed Poisson Mapping</a><br>
+            <span class="authors"><b>Farazi M</b>, Soltanian-Zadeh H</span> · <em>MVIP 2017</em></li>
+          <li><a href="https://doi.org/10.1109/IRANIANMVIP.2017.8342335">A Machine Vision Based Pistachio Sorting Using Transferred Mid-Level Image Representation of Convolutional Neural Network</a><br>
+            <span class="authors"><b>Farazi M</b>, Abbas-Zadeh MJ, Moradi H</span> · <em>MVIP 2017</em></li>
+        </ul>
       </div>
     </section>
 
 
   </main>
 
-  <footer>Last updated <span class="todo">[month year]</span>.</footer>
+  <footer>Last updated December 2026.</footer>
 </div>
 
 <script>
@@ -469,25 +544,28 @@
     // areas
     { id: 'geo', kind: 'area', label: 'Geometric deep learning', short: 'Geometry', c: 'geo', text: 'Deep learning on meshes, graphs, and point clouds: the core of my Ph.D., and the 3D intuition I still use every day.' },
     { id: 'per', kind: 'area', label: '3D perception', short: 'Perception', c: 'per', text: 'Detection, segmentation, and sensor fusion with cameras, LiDAR, and radar, from retail scanning to autonomous trucks to end-to-end driving.' },
-    { id: 'rl',  kind: 'area', label: 'Post-training and RL', short: 'Post-training', c: 'rl', text: 'SFT and RL for vision-language and vision-language-action models: rewards, rollouts, and evaluation.' },
-    { id: 'ag',  kind: 'area', label: 'Agents', c: 'ag', text: 'Multi-agent systems that operate real software, with the harness, context engineering, and serving that make them reliable.' },
+    { id: 'rl',  kind: 'area', label: 'Post-training', short: 'Post-training', c: 'rl', text: 'Supervised fine-tuning and reinforcement learning for vision-language and vision-language-action models: data, rewards, rollouts, and evaluation.' },
+    { id: 'ag',  kind: 'area', label: 'Agents', c: 'ag', text: 'Multimodal multi-agent systems that operate real HMI software, with the harness, context engineering, evaluation, and serving that make them reliable.' },
     // places
     { id: 'asu', kind: 'place', label: 'ASU, Ph.D.', when: '2019 – 2025', text: 'Ph.D. in Computer Engineering at the Geometric Systems Lab, Arizona State University.', link: 'https://gsl.lab.asu.edu/' },
     { id: 'radius', kind: 'place', label: 'RadiusAI', when: 'Summer 2022', text: 'Computer Vision Intern working on retail product scanning and self-checkout.' },
     { id: 'zendar', kind: 'place', label: 'Zendar', when: 'Summer 2023', text: 'Machine Learning Research Intern on the radar perception stack.' },
     { id: 'plus', kind: 'place', label: 'PlusAI', when: 'Summer 2024', text: 'Perception Research Intern working on autonomous trucks.' },
-    { id: 'vw', kind: 'place', label: 'Volkswagen', when: 'Mar 2025 – now', text: 'AI Engineer at Volkswagen Group of America, working on multi-agent UI testing and an end-to-end driving model.' },
+    { id: 'vw', kind: 'place', now: true, label: 'Volkswagen', title: 'Volkswagen Group of America, IECC', when: 'AI Engineer · Mar 2025 – now · Belmont, CA', text: 'This is where I am now: the Innovation and Engineering Center California. Two tracks: post-training an end-to-end driving model, and a multimodal agentic framework for HMI testing.', link: 'https://vwiecc.com/' },
     // papers
-    { id: 'p_isbi', kind: 'paper', c: 'geo', label: 'Brain-network topology', when: 'ISBI 2020', text: 'Persistent-homology features from nested filtrations of brain networks.' },
+    { id: 'p_isbi', kind: 'paper', c: 'geo', label: 'Brain-network topology', when: 'ISBI 2020', title: 'A Univariate Persistent Brain Network Feature Based on the Aggregated Cost of Cycles', text: 'Persistent-homology features from nested filtrations of brain networks.', link: 'https://doi.org/10.1109/ISBI45749.2020.9098716' },
+    { id: 'p_isbi24', kind: 'paper', c: 'geo', label: 'Graph attention pretraining', when: 'ISBI 2024', title: 'Pre-Training Graph Attention Convolution for Brain Structural Imaging Biomarker Analysis', text: 'Pretrained graph attention convolution on brain structure meshes for Alzheimer’s pathology identification.', link: 'https://doi.org/10.1109/ISBI56570.2024.10635797' },
+    { id: 'p_retina', kind: 'paper', c: 'per', label: 'Retinal enhancement', when: 'ISBI 2023', title: 'Optimal Transport Guided Unsupervised Learning for Enhancing Low-Quality Retinal Images', text: 'Unsupervised, optimal-transport-guided enhancement of low-quality retinal images.', link: 'https://arxiv.org/abs/2302.02991' },
+    { id: 'p_hippo', kind: 'paper', c: 'geo', label: 'Hippocampus shape analysis', when: 'IPRIA 2017', title: 'Shape Analysis of Hippocampus in Temporal Lobe Epilepsy Using Signed Poisson Mapping', text: 'Hippocampal shape analysis for lateralizing temporal lobe epilepsy: my first work on brain geometry.', link: 'https://doi.org/10.1109/PRIA.2017.7983030' },
     { id: 'p_aniso', kind: 'paper', c: 'geo', label: 'Shape correspondence', when: 'WACV 2023', title: 'Anisotropic Multi-Scale Graph Convolutional Network for Dense Shape Correspondence', text: 'Dense correspondence between 3D shapes that holds up across mesh discretizations.', link: 'https://arxiv.org/abs/2210.09466' },
     { id: 'p_tet', kind: 'paper', c: 'geo', label: 'TetCNN', featured: true, when: 'IPMI 2023, oral', title: 'TetCNN: Convolutional Neural Networks on Tetrahedral Meshes', text: 'Convolutions on large tetrahedral meshes using the volumetric Laplace-Beltrami operator, applied to Alzheimer’s disease.', link: 'https://arxiv.org/abs/2302.03830' },
-    { id: 'p_otre', kind: 'paper', c: 'per', label: 'OTRE', when: 'IPMI 2023', title: 'OTRE: Optimal Transport Guided Unpaired Image-to-Image Translation', text: 'Optimal-transport-guided unpaired image translation for enhancing low-quality medical images.' },
+    { id: 'p_otre', kind: 'paper', c: 'per', label: 'OTRE', when: 'IPMI 2023', title: 'OTRE: Optimal Transport Guided Unpaired Image-to-Image Translation', text: 'Optimal-transport-guided unpaired image translation for enhancing low-quality retinal images.', link: 'https://arxiv.org/abs/2302.03003' },
     { id: 'p_selfreg', kind: 'paper', c: 'per', label: 'SelfReg-UNet', when: 'MICCAI 2024', title: 'SelfReg-UNet: Self-Regularized UNet for Medical Image Segmentation', text: 'Regularizing UNet features for better medical image segmentation.', link: 'https://arxiv.org/abs/2406.14896' },
     { id: 'p_amg', kind: 'paper', c: 'geo', label: 'AMG video generation', when: 'arXiv 2024', title: 'AMG: Avatar Motion Guided Video Generation', text: 'Human video generation guided by 3D avatar motion.', link: 'https://arxiv.org/abs/2409.01502' },
     { id: 'p_recipe', kind: 'paper', c: 'geo', label: 'Mesh transformers', featured: true, when: 'WACV 2025', title: 'A Recipe for Geometry-Aware 3D Mesh Transformers', text: 'Which tokenization and structural embeddings make transformers work on meshes.', link: 'https://arxiv.org/abs/2411.00164' },
-    { id: 'p_alz', kind: 'paper', c: 'geo', label: 'Alzheimer’s on tet-meshes', when: 'IPMI 2025', title: 'Enhancing Alzheimer’s Diagnosis via Graph CNNs on Tetrahedral Meshes', text: 'Graph CNNs on tetrahedral brain meshes for Alzheimer’s diagnosis. Co-first author.' },
-    { id: 'p_hier', kind: 'paper', c: 'geo', label: 'Hierarchical mesh transformers', when: 'arXiv 2026', title: 'Hierarchical Mesh Transformers with Topology-Guided Pretraining', text: 'Octree-based mesh transformer with masked-autoencoder pretraining for brain-structure analysis. Co-first author.', link: 'https://arxiv.org/abs/2604.05215' },
-    { id: 'p_drive', kind: 'paper', c: 'rl', label: 'Driving RL paper', when: 'In preparation', title: 'RL for a flow-matching driving policy', text: 'Write-up of the driving RL work. Details once it’s public.' },
+    { id: 'p_alz', kind: 'paper', c: 'geo', label: 'Alzheimer’s on tet-meshes', when: 'IPMI 2025', title: 'Enhancing Alzheimer’s Diagnosis via Graph CNNs on Tetrahedral Meshes', text: 'Graph CNNs on tetrahedral brain meshes, with anatomical landmarks, for Alzheimer’s diagnosis. Co-first author.', link: 'https://arxiv.org/abs/2503.05031' },
+    { id: 'p_hier', kind: 'paper', c: 'geo', label: 'Hierarchical mesh transformers', when: 'arXiv 2026', title: 'Hierarchical Mesh Transformers with Topology-Guided Pretraining', text: 'Hierarchical transformer on adaptive tree partitions of volumetric and surface meshes, with topology-guided pretraining for brain-structure analysis. Co-first author.', link: 'https://arxiv.org/abs/2604.05215' },
+    { id: 'p_oct', kind: 'paper', c: 'geo', label: 'OctEncoder', featured: true, when: 'Under review', title: 'OctEncoder: Simplex-Aware Octree Transformer Pretraining for Heterogeneous Medical Meshes', text: 'Octree-guided transformer with masked-autoencoder pretraining that works on both tetrahedral and triangular meshes, at much lower compute than earlier mesh models.' },
     // projects
     { id: 'scan', kind: 'project', c: 'per', label: '3D scan alignment', when: 'RadiusAI, 2022', text: 'Automated alignment of 3D product scans with transformer-based feature matching.' },
     { id: 'mv', kind: 'project', c: 'per', label: 'Multi-view detection', when: 'RadiusAI, 2022', text: 'Fused several cameras to detect items hidden from any single view at self-checkout.' },
@@ -495,25 +573,29 @@
     { id: 'autolabel', kind: 'project', c: 'per', label: 'Radar auto-labeling', when: 'Zendar, 2023', text: 'Labels for radar point clouds, transferred from LiDAR segmentation.' },
     { id: 'fusion', kind: 'project', c: 'per', label: 'Camera-radar fusion', when: 'PlusAI, 2024', text: '3D detection that holds up at night and in bad weather, with its multi-sensor labeling pipeline.' },
     { id: 'occ', kind: 'project', c: 'per', label: 'Occupancy', when: 'PlusAI, 2024', text: 'Dense occupancy prediction on the detection backbone for autonomous trucks.' },
-    { id: 'vla', kind: 'project', c: 'per', label: 'Driving VLA', featured: true, when: 'Volkswagen, 2025 – now', title: 'End-to-end driving VLA', text: 'A vision-language-action model that drives, trained with autoregressive and flow-matching action heads.' },
-    { id: 'rldrive', kind: 'project', c: 'rl', label: 'RL for driving', featured: true, when: 'Volkswagen, 2025 – now', title: 'RL on top of the driving policy', text: 'Fine-tuning the flow-matching driving policy with RL: up to 30% lower trajectory error on long-tail scenarios.' },
-    { id: 'gs', kind: 'project', c: 'geo', label: 'Gaussian Splatting sim', featured: true, when: 'Volkswagen, 2026', title: 'Closed-loop simulation from real drives', text: 'Multi-camera and LiDAR Gaussian Splatting to rebuild real scenes, so the driving model can be tested in closed loop.' },
-    { id: 'gui', kind: 'project', c: 'ag', label: 'UI testing agents', featured: true, when: 'Volkswagen, 2025 – now', title: 'Multi-agent system for in-vehicle UI testing', text: 'Agents that test infotainment software the way a test engineer would. Used by five VW Group brands.' },
-    { id: 'harness', kind: 'project', c: 'ag', label: 'Harness and context engineering', when: 'Volkswagen, 2025 – now', text: 'What each agent sees, keeps, and passes on, so long multi-step test flows stay on track.' },
-    { id: 'ground', kind: 'project', c: 'rl', label: 'Grounding model, SFT → GRPO', when: 'Volkswagen, 2025', text: 'Post-training the model that finds where to act on screen: SFT, then GRPO from human demonstrations.' },
-    { id: 'serve', kind: 'project', c: 'ag', label: 'Serving, 2× faster', when: 'Volkswagen, 2025', text: 'Halved inference latency with prompt and KV caching and adaptive image resolution.' },
+    { id: 'vla', kind: 'project', c: 'per', label: 'Driving VLA', featured: true, when: 'Volkswagen, 2025 – now', title: 'Vision-language-action model for end-to-end driving', now: true, text: 'Volkswagen’s in-house VLA driving policy, which maps camera input and language context directly to driving actions.' },
+    { id: 'rldrive', kind: 'project', c: 'rl', label: 'Reinforcement-learning post-training', short: 'Post-training', featured: true, when: 'Volkswagen, 2025 – now', title: 'Reinforcement-learning post-training of the driving policy', now: true, text: 'I lead this stage: optimizing the imitation-trained policy directly for closed-loop driving outcomes, especially in rare, safety-critical scenarios.' },
+    { id: 'drivedata', kind: 'project', c: 'rl', label: 'Data curation and fine-tuning', short: 'Data and fine-tuning', now: true, when: 'Volkswagen, 2025 – now', title: 'Driving data curation and supervised fine-tuning', text: 'Curating driving data and contributing to the supervised fine-tuning stage that precedes reinforcement learning.' },
+    { id: 'gs', kind: 'project', c: 'geo', label: 'Gaussian Splatting sim', featured: true, when: 'Volkswagen, 2025 – now', title: 'Closed-loop simulation from real drives', now: true, text: 'Reconstructing real drives as photorealistic multi-sensor 3D scenes with Gaussian Splatting, so driving policies can be evaluated in closed loop.' },
+    { id: 'gui', kind: 'project', c: 'ag', label: 'HMI testing agents', featured: true, now: true, when: 'Volkswagen, 2025 – now', title: 'Multimodal agentic framework for HMI testing', text: 'Agents that test in-vehicle HMI software the way a test engineer would: read the screen, plan the next step, act, and check the result. Used across several Volkswagen Group brands.' },
+    { id: 'harness', kind: 'project', c: 'ag', label: 'Harness and context engineering', now: true, when: 'Volkswagen, 2025 – now', text: 'What each agent sees, keeps, and passes on, so long multi-step test flows stay on track.' },
+    { id: 'ground', kind: 'project', c: 'rl', label: 'Vision-language model adaptation', short: 'Model adaptation', now: true, when: 'Volkswagen, 2025 – now', text: 'Adapting vision-language models to understand and operate in-vehicle interfaces.' },
+    { id: 'hmidata', kind: 'project', c: 'ag', label: 'Data and evaluation', now: true, when: 'Volkswagen, 2025 – now', text: 'The data and evaluation that measure whether the agents find the right element and finish multi-step tasks.' },
+    { id: 'serve', kind: 'project', c: 'ag', label: 'Efficient serving', now: true, when: 'Volkswagen, 2025 – now', text: 'Making the models fast enough for interactive, on-device testing.' },
   ];
   const E = [
     ['p_isbi','geo'],['p_isbi','asu'], ['p_aniso','geo'],['p_aniso','asu'], ['p_tet','geo'],['p_tet','asu'],
     ['p_otre','asu'],['p_otre','per'], ['p_selfreg','asu'],['p_selfreg','per'], ['p_amg','asu'],['p_amg','geo'],
     ['p_recipe','geo'],['p_recipe','asu'], ['p_alz','geo'],['p_alz','asu'],['p_alz','p_tet'], ['p_hier','geo'],['p_hier','asu'],['p_hier','p_recipe'],
-    ['p_drive','rl'],['p_drive','rldrive'],
+    ['p_isbi24','geo'],['p_isbi24','asu'],['p_isbi24','p_tet'], ['p_retina','per'],['p_retina','asu'],['p_retina','p_otre'], ['p_hippo','geo'],
+    ['drivedata','rl'],['drivedata','vla'],['drivedata','rldrive'],['drivedata','vw'],
+    ['p_oct','geo'],['p_oct','asu'],['p_oct','p_hier'],['p_oct','p_tet'],['p_oct','p_recipe'],
     ['scan','per'],['scan','geo'],['scan','radius'], ['mv','per'],['mv','radius'],
     ['lidar','per'],['lidar','zendar'], ['autolabel','per'],['autolabel','zendar'],['autolabel','lidar'],
     ['fusion','per'],['fusion','plus'], ['occ','per'],['occ','plus'],
     ['vla','per'],['vla','vw'],['vla','fusion'], ['rldrive','rl'],['rldrive','vla'],['rldrive','vw'],
     ['gs','geo'],['gs','per'],['gs','vla'],['gs','vw'],
-    ['gui','ag'],['gui','vw'], ['harness','ag'],['harness','gui'], ['ground','rl'],['ground','ag'],['ground','gui'], ['serve','ag'],['serve','gui'],
+    ['gui','ag'],['gui','vw'], ['harness','ag'],['harness','gui'], ['ground','rl'],['ground','ag'],['ground','gui'], ['serve','ag'],['serve','gui'], ['hmidata','ag'],['hmidata','gui'],['hmidata','ground'],
   ];
   const KIND = { area: 'Area', place: 'Place', paper: 'Paper', project: 'Project' };
 
@@ -542,16 +624,18 @@
   });
 
   const gE = mk('g', {}, svg), gN = mk('g', {}, svg);
-  const edgeEls = E.map(([a, b]) => ({ a: byId[a], b: byId[b], el: mk('line', { class: 'kg-edge' }, gE) }));
+  const edgeEls = E.map(([a, b]) => ({ a: byId[a], b: byId[b], el: mk('line', { class: 'kg-edge' + (byId[a].now && byId[b].now ? ' live' : '') }, gE) }));
   N.forEach(n => {
-    const g = mk('g', { class: `kg-node ${n.kind === 'area' ? 'hub' : n.kind === 'place' ? 'place' : 'work'}${n.featured ? ' featured' : ''}`, tabindex: 0, role: 'button', 'aria-label': `${KIND[n.kind]}: ${n.title || n.label}` }, gN);
+    const g = mk('g', { class: `kg-node ${n.kind === 'area' ? 'hub' : n.kind === 'place' ? 'place' : 'work'}${n.featured ? ' featured' : ''}${n.now ? ' now' : ''}`, tabindex: 0, role: 'button', 'aria-label': `${KIND[n.kind]}: ${n.title || n.label}${n.now ? ' (current)' : ''}` }, gN);
     const r = radius(n);
+    if (n.now) mk('circle', { class: 'pulse', r: r + 5 }, g);
     if (n.kind !== 'place') mk('circle', { class: 'halo', r: r * 2.4, fill: color(n) }, g);
     mk('circle', { class: 'hit', r: Math.max(r + 10, 16) }, g);
     mk('circle', { class: 'focus-ring', r: r + 6 }, g);
     mk('circle', { class: 'core', r, fill: color(n), stroke: n.kind === 'place' ? COL.place : '#0E1726' }, g);
     if (n.kind === 'place') g.querySelector('.core').setAttribute('stroke', COL.place);
     const t = mk('text', { 'text-anchor': 'middle', y: -(r + 9) }, g); t.textContent = n.label;
+    if (n.kind === 'place' && n.now) { const nt = mk('text', { class: 'nowtag', 'text-anchor': 'middle', y: r + 18 }, g); nt.textContent = 'YOU ARE HERE'; }
     n.g = g; n.t = t; n.anchor = 'middle';
     g.addEventListener('mouseenter', () => focus(n));
     g.addEventListener('mouseleave', () => focus(sel));
@@ -643,10 +727,11 @@
     const c = color(n);
     const neigh = [...adj[n.id]].map(id => byId[id]).sort((a, b) => ['area','place','project','paper'].indexOf(a.kind) - ['area','place','project','paper'].indexOf(b.kind));
     panel.innerHTML = `
-      <p class="kind" style="--kc:${c}">${KIND[n.kind]}</p>
+      <p class="kind" style="--kc:${c}">${KIND[n.kind]}${n.now ? '<span class="badge">NOW</span>' : ''}</p>
       <h3>${n.title || n.label}</h3>
       ${n.when ? `<p class="when">${n.when}</p>` : ''}
       <p class="txt">${n.text}</p>
+      ${n.id === 'vw' ? `<p class="conn-title">What I’m doing right now</p><ul class="now-list">${['rldrive', 'gui', 'gs'].map(id => `<li>${byId[id].title}</li>`).join('')}</ul>` : ''}
       ${n.link ? `<div class="links-row"><a href="${n.link}">${n.kind === 'paper' ? 'Read the paper' : 'Visit'}</a></div>` : ''}
       <p class="conn-title">Connected to</p>
       <div class="chips">${neigh.map(m => `<button type="button" data-id="${m.id}" style="--cc:${color(m)}">${m.label}</button>`).join('')}</div>
@@ -660,10 +745,14 @@
     const f = b.dataset.f;
     focus(null); N.forEach(m => m.g.classList.remove('sel')); sel = null;
     svg.classList.toggle('labels', f !== 'all');
-    const keep = n => f === 'all' || n.kind === 'area' || n.kind === f;
+    const keep = n => f === 'all' || n.kind === 'area' || (f === 'now' ? n.now : n.kind === f);
     N.forEach(n => n.g.classList.toggle('filtered', !keep(n)));
     edgeEls.forEach(({ a, b: bb, el }) => el.classList.toggle('filtered', !(keep(a) && keep(bb))));
+    if (f === 'now') select(byId.vw);
   }));
+
+  // Path strip: each stop selects its place in the graph
+  document.querySelectorAll('.kg-path button').forEach(b => b.addEventListener('click', () => { const m = byId[b.dataset.id]; select(m); m.g.focus({ preventScroll: true }); }));
 
   // ---------------- Background: a triangulated mesh that bends toward the cursor ----------------
   const ctx = bg.getContext('2d');
@@ -704,7 +793,7 @@
   svg.setAttribute('viewBox', `0 0 ${W} ${H}`); buildGrid(); setLabels();
   new ResizeObserver(() => { if (wrap.clientWidth !== W || wrap.clientHeight !== H) resize(); }).observe(wrap);
 
-  sel = byId.vla; sel.g.classList.add('sel'); render(sel);
+  sel = byId.vw; sel.g.classList.add('sel'); render(sel);
   raf = requestAnimationFrame(loop);
 })();
 </script>
