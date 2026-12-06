@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-label="A GUI agent testing a car infotainment screen: an end-to-end model observes the screen, grounds a tap on the Settings tile, acts through MCP tools, and verifies the result in a loop">
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#5B6675"/>
+    </marker>
+    <marker id="ahb" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#2D5BD7"/>
+    </marker>
+  </defs>
+  <style>
+    text { font-family: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif; }
+    .tile { fill: #1F2B40; }
+    .tl { fill: #C9D2E3; font-size: 12px; font-weight: 500; }
+    .ic { fill: none; stroke: #8FB0FF; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .box { fill: #FBFBFD; stroke: #C9D0DC; stroke-width: 1.5; }
+    .bt { fill: #18202B; font-size: 14px; font-weight: 600; }
+    .bs { fill: #5B6675; font-size: 12px; }
+    .pill { fill: #FBFBFD; stroke: #C9D0DC; stroke-width: 1.5; }
+  </style>
+
+  <rect width="800" height="450" fill="#F1F3F7"/>
+
+  <!-- Infotainment display -->
+  <rect x="30" y="52" width="440" height="300" rx="20" fill="#18202B"/>
+  <rect x="46" y="68" width="408" height="268" rx="9" fill="#0E1726"/>
+  <text x="62" y="92" fill="#9AA8C0" font-size="12">12:45</text>
+  <text x="438" y="92" fill="#9AA8C0" font-size="12" text-anchor="end">21°C</text>
+
+  <!-- tiles: row 1 -->
+  <rect class="tile" x="62" y="104" width="120" height="92" rx="8"/>
+  <path class="ic" d="M110 128 l12 30 l-12 -8 l-12 8 Z"/>
+  <text class="tl" x="122" y="183" text-anchor="middle">Navigation</text>
+
+  <rect class="tile" x="190" y="104" width="120" height="92" rx="8"/>
+  <path class="ic" d="M240 156 v-26 l20 -4 v26"/><circle class="ic" cx="236" cy="157" r="5"/><circle class="ic" cx="256" cy="153" r="5"/>
+  <text class="tl" x="250" y="183" text-anchor="middle">Media</text>
+
+  <rect class="tile" x="318" y="104" width="120" height="92" rx="8"/>
+  <path class="ic" d="M366 128 c-4 12 6 26 18 30 l6 -6 l-8 -7 l-5 4 c-5 -3 -8 -7 -9 -11 l4 -5 l-7 -8 Z"/>
+  <text class="tl" x="378" y="183" text-anchor="middle">Phone</text>
+
+  <!-- tiles: row 2 -->
+  <rect class="tile" x="62" y="204" width="120" height="92" rx="8"/>
+  <path class="ic" d="M112 230 v20 M112 250 a8 8 0 1 0 0.1 0 M124 232 q6 4 0 8 q-6 4 0 8"/>
+  <text class="tl" x="122" y="283" text-anchor="middle">Climate</text>
+
+  <rect class="tile" x="190" y="204" width="120" height="92" rx="8"/>
+  <circle class="ic" cx="250" cy="242" r="9"/>
+  <path class="ic" d="M250 226 v-4 M250 262 v-4 M234 242 h-4 M270 242 h-4 M239 231 l-3 -3 M264 256 l-3 -3 M239 253 l-3 3 M264 228 l-3 3"/>
+  <text class="tl" x="250" y="283" text-anchor="middle">Settings</text>
+
+  <rect class="tile" x="318" y="204" width="120" height="92" rx="8"/>
+  <rect class="ic" x="364" y="226" width="12" height="12" rx="2"/><rect class="ic" x="380" y="226" width="12" height="12" rx="2"/>
+  <rect class="ic" x="364" y="242" width="12" height="12" rx="2"/><rect class="ic" x="380" y="242" width="12" height="12" rx="2"/>
+  <text class="tl" x="378" y="283" text-anchor="middle">Apps</text>
+
+  <!-- grounding: predicted target -->
+  <rect x="184" y="198" width="132" height="104" rx="11" fill="none" stroke="#5B8CFF" stroke-width="3" stroke-dasharray="9 6"/>
+  <circle cx="250" cy="242" r="16" fill="none" stroke="#5B8CFF" stroke-width="2" opacity=".6"/>
+  <circle cx="250" cy="242" r="5" fill="#5B8CFF"/>
+  <rect x="190" y="309" width="120" height="22" rx="11" fill="#2D5BD7"/>
+  <text x="250" y="324" fill="#FFFFFF" font-size="12" font-weight="600" text-anchor="middle">tap(250, 242)</text>
+
+  <!-- screen to model -->
+  <path d="M470 130 C 492 130, 492 92, 512 92" fill="none" stroke="#5B6675" stroke-width="2" marker-end="url(#ah)"/>
+
+  <!-- Agent loop -->
+  <rect class="box" x="516" y="62" width="244" height="58" rx="10"/>
+  <text class="bt" x="532" y="86">1  Observe</text>
+  <text class="bs" x="532" y="106">Screen, test goal, step history</text>
+
+  <rect x="516" y="144" width="244" height="58" rx="10" fill="#2D5BD7"/>
+  <text class="bt" x="532" y="168" fill="#FFFFFF" style="fill:#FFFFFF">2  End-to-end GUI model</text>
+  <text class="bs" x="532" y="188" style="fill:#DCE6FF">Plans and grounds the next action</text>
+
+  <rect class="box" x="516" y="226" width="244" height="58" rx="10"/>
+  <text class="bt" x="532" y="250">3  Act through MCP tools</text>
+  <text class="bs" x="532" y="270">Tap, swipe, type, read device state</text>
+
+  <rect class="box" x="516" y="308" width="244" height="58" rx="10"/>
+  <text class="bt" x="532" y="332">4  Verify</text>
+  <text class="bs" x="532" y="352">Compare with the expected screen</text>
+
+  <path d="M638 120 v20" stroke="#5B6675" stroke-width="2" marker-end="url(#ah)"/>
+  <path d="M638 202 v20" stroke="#5B6675" stroke-width="2" marker-end="url(#ah)"/>
+  <path d="M638 284 v20" stroke="#5B6675" stroke-width="2" marker-end="url(#ah)"/>
+  <path d="M760 337 H782 V91 H766" fill="none" stroke="#2D5BD7" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#ahb)"/>
+  <text x="790" y="214" fill="#2D5BD7" font-size="11" font-weight="600" text-anchor="middle" transform="rotate(90 790 214)">next step</text>
+
+  <!-- the act step lands on the screen -->
+  <path d="M516 255 C 420 255, 380 330, 312 322" fill="none" stroke="#2D5BD7" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#ahb)"/>
+
+  <!-- Cross-cutting concerns -->
+  <rect class="pill" x="30" y="386" width="356" height="46" rx="10"/>
+  <text class="bt" x="46" y="405" style="font-size:13px">Context engineering</text>
+  <text class="bs" x="46" y="423">What the model sees at each step, kept compact</text>
+  <rect class="pill" x="404" y="386" width="356" height="46" rx="10"/>
+  <text class="bt" x="420" y="405" style="font-size:13px">Inference optimization</text>
+  <text class="bs" x="420" y="423">Caching and adaptive input resolution</text>
+</svg>

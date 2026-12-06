@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mohammad Farazi</title>
-<meta name="description" content="Mohammad Farazi, AI engineer at Volkswagen Group of America building multimodal agents for HMI testing and post-training of vision-language-action models for driving. Ph.D. in geometric deep learning from ASU.">
+<meta name="description" content="Mohammad Farazi, AI research engineer at Volkswagen Group of America building multimodal agents for HMI testing and post-training of vision-language-action models for L4 driving. Ph.D. in geometric deep learning from ASU.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Mohammad Farazi">
-<meta property="og:description" content="AI engineer at Volkswagen Group of America: multimodal agents for HMI testing, post-training of driving VLAs, and 3D geometric deep learning.">
+<meta property="og:description" content="AI research engineer at Volkswagen Group of America: multimodal agents for HMI testing, post-training of driving VLAs, and 3D geometric deep learning.">
 <meta property="og:url" content="https://mfarazi1991.github.io/">
 <meta property="og:image" content="https://mfarazi1991.github.io/images/hier-mesh-transformer.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -110,11 +110,6 @@
   .tag { color: var(--accent); font-weight: 600; }
   .pub-links { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 15px; font-weight: 500; }
   .note { color: var(--muted); font-size: 15px; }
-  .more-pubs { list-style: none; margin: 0; padding: 0; }
-  .more-pubs li { margin: 0 0 14px; font-size: 15.5px; line-height: 1.5; }
-  .more-pubs a { font-weight: 500; }
-  .more-pubs .authors { color: var(--muted); font-size: 14.5px; }
-  .more-pubs .authors b { color: var(--ink); font-weight: 600; }
 
 
   /* ---------- Knowledge graph ---------- */
@@ -240,12 +235,12 @@
 
   <header class="hero">
     <div>
-      <p class="status"><span class="dot" aria-hidden="true"></span><span><b>Now</b> · AI Engineer, Volkswagen Group of America · Belmont, California</span></p>
+      <p class="status"><span class="dot" aria-hidden="true"></span><span><b>Now</b> · AI Research Engineer, Volkswagen Group of America · Belmont, CA</span></p>
       <h1>Mohammad Farazi</h1>
-      <p class="role">I build multimodal agents that test in-car software and post-train vision-language-action models for end-to-end driving.</p>
+      <p class="role">AI research engineer. I post-train vision-language-action models for L4 end-to-end driving and build GUI agents that test in-car software.</p>
       <p class="bio">
-        At Volkswagen’s Innovation and Engineering Center in California, I work on a multimodal agentic framework for testing
-        in-vehicle HMI software, and I lead the reinforcement-learning post-training of an end-to-end driving model.
+        At Volkswagen’s Innovation and Engineering Center in California, I lead the reinforcement-learning post-training of an
+        end-to-end driving model for Level 4 autonomy, and I build end-to-end GUI agents that test in-vehicle infotainment software.
         Before that, I did a Ph.D. at Arizona State University on deep learning for 3D meshes and graphs,
         which is still how I think about most problems.
       </p>
@@ -309,8 +304,8 @@
       <div class="body">
         <ul class="now">
           <li>
-            <h3>Post-training a vision-language-action model for end-to-end driving <span class="live">Now</span></h3>
-            <p>I lead the reinforcement-learning post-training of Volkswagen’s in-house vision-language-action (VLA) driving policy,
+            <h3>Post-training a vision-language-action model for L4 end-to-end driving <span class="live">Now</span></h3>
+            <p>I lead the reinforcement-learning post-training of Volkswagen’s in-house vision-language-action (VLA) driving policy for Level 4 autonomy,
               and I contribute to the stages that come before it: curating driving data and supervised fine-tuning.
               Imitation learning teaches the policy to reproduce logged human trajectories; reinforcement learning then optimizes it
               directly for closed-loop driving outcomes. That second stage matters most in rare, safety-critical scenarios that are
@@ -321,10 +316,18 @@
             </figure>
           </li>
           <li>
-            <h3>A multimodal agentic framework for HMI testing <span class="live">Now</span></h3>
-            <p>Agents that test in-vehicle infotainment (HMI) software the way a test engineer would: they read the screen, plan the
-              next step, act on the interface, and check the result. I work on the vision-language models behind the agents and on the
-              data and evaluation that keep them reliable. The framework is now used across several Volkswagen Group brands.</p>
+            <h3>End-to-end GUI agents for automotive infotainment testing <span class="live">Now</span></h3>
+            <p>I build GUI agents that test in-vehicle infotainment software the way a test engineer would. An end-to-end
+              vision-language model reads the screen, plans the next step, and grounds it to a precise location on the display;
+              actions run on the device through MCP tools, and the agent checks the resulting screen against the expected state.
+              Much of the work is context engineering, deciding what the model sees at each step (the test goal, a compact step
+              history, and only the screens that matter) so long multi-step tests stay on track, and inference optimization through
+              caching and adaptive input resolution so tests run at interactive speed. The framework is now used across several
+              Volkswagen Group brands.</p>
+            <figure class="wide">
+              <img src="images/gui-agent.svg" alt="Diagram: a GUI agent observes an infotainment screen, an end-to-end model plans and grounds a tap on the Settings tile, the action runs through MCP tools, and the agent verifies the result before the next step">
+              <figcaption>One step of a test: observe the screen, plan and ground the action with a single end-to-end model, act through MCP tools, verify, repeat.</figcaption>
+            </figure>
           </li>
           <li>
             <h3>Closed-loop simulation from real drives <span class="live">Now</span></h3>
@@ -340,7 +343,7 @@
       <div class="body">
         <ul class="news">
           <li><time datetime="2026-04">Apr 2026</time><span>Posted <a href="https://arxiv.org/abs/2604.05215">hierarchical mesh transformers for brain-structure analysis</a> on arXiv.</span></li>
-          <li><time datetime="2025-03">Mar 2025</time><span>Finished my Ph.D. and joined Volkswagen Group of America as an AI engineer.</span></li>
+          <li><time datetime="2025-03">Mar 2025</time><span>Finished my Ph.D. and joined Volkswagen Group of America as an AI research engineer.</span></li>
           <li><time datetime="2025-02">Feb 2025</time><span><em>A Recipe for Geometry-Aware 3D Mesh Transformers</em> at WACV 2025.</span></li>
           <li><time datetime="2024-05">May 2024</time><span>Joined PlusAI for the summer to work on camera-radar fusion.</span></li>
         </ul>
@@ -452,22 +455,6 @@
           </div>
         </article>
 
-        <p class="year">More publications</p>
-        <ul class="more-pubs">
-          <li><a href="https://doi.org/10.1109/ISBI56570.2024.10635797">Pre-Training Graph Attention Convolution for Brain Structural Imaging Biomarker Analysis and Its Application to Alzheimer’s Disease Pathology Identification</a><br>
-            <span class="authors">Yang Z, Su Y, Rouhi R, <b>Farazi M</b>, Zhu W, Chen Y, et al.</span> · <em>ISBI 2024</em></li>
-          <li><a href="https://doi.org/10.1109/ISBI45749.2020.9098716">A Univariate Persistent Brain Network Feature Based on the Aggregated Cost of Cycles from the Nested Filtration Networks</a><br>
-            <span class="authors"><b>Farazi M</b>, Zhan L, Lepore N, Thompson P, Wang Y</span> · <em>ISBI 2020</em></li>
-          <li><a href="https://doi.org/10.1109/JSEN.2020.2978395">Inexpensive RGB-D Sensors Performance Measurement in Pavement Data Collection, Part I</a>
-            and <a href="https://doi.org/10.1109/JSEN.2020.2985305">Part II</a><br>
-            <span class="authors">Mahmoudzadeh A, Firoozi Yeganeh S, <b>Farazi M</b>, Golroo A</span> · <em>IEEE Sensors Journal</em>, 2020</li>
-          <li><a href="https://doi.org/10.1109/PRIA.2017.7983030">Shape Analysis of Hippocampus in Temporal Lobe Epilepsy Using Signed Poisson Mapping</a><br>
-            <span class="authors"><b>Farazi M</b>, Soltanian-Zadeh H</span> · <em>IPRIA 2017</em></li>
-          <li><a href="https://doi.org/10.1109/IRANIANMVIP.2017.8342349">Lateralization and Prognosis of Temporal Lobe Epilepsy Patients by Shape Analysis of Hippocampus via Signed Poisson Mapping</a><br>
-            <span class="authors"><b>Farazi M</b>, Soltanian-Zadeh H</span> · <em>MVIP 2017</em></li>
-          <li><a href="https://doi.org/10.1109/IRANIANMVIP.2017.8342335">A Machine Vision Based Pistachio Sorting Using Transferred Mid-Level Image Representation of Convolutional Neural Network</a><br>
-            <span class="authors"><b>Farazi M</b>, Abbas-Zadeh MJ, Moradi H</span> · <em>MVIP 2017</em></li>
-        </ul>
       </div>
     </section>
 
@@ -545,25 +532,22 @@
     { id: 'geo', kind: 'area', label: 'Geometric deep learning', short: 'Geometry', c: 'geo', text: 'Deep learning on meshes, graphs, and point clouds: the core of my Ph.D., and the 3D intuition I still use every day.' },
     { id: 'per', kind: 'area', label: '3D perception', short: 'Perception', c: 'per', text: 'Detection, segmentation, and sensor fusion with cameras, LiDAR, and radar, from retail scanning to autonomous trucks to end-to-end driving.' },
     { id: 'rl',  kind: 'area', label: 'Post-training', short: 'Post-training', c: 'rl', text: 'Supervised fine-tuning and reinforcement learning for vision-language and vision-language-action models: data, rewards, rollouts, and evaluation.' },
-    { id: 'ag',  kind: 'area', label: 'Agents', c: 'ag', text: 'Multimodal multi-agent systems that operate real HMI software, with the harness, context engineering, evaluation, and serving that make them reliable.' },
+    { id: 'ag',  kind: 'area', label: 'Agents', c: 'ag', text: 'GUI agents that operate real in-vehicle software, with the MCP tooling, context engineering, evaluation, and inference optimization that make them reliable.' },
     // places
     { id: 'asu', kind: 'place', label: 'ASU, Ph.D.', when: '2019 – 2025', text: 'Ph.D. in Computer Engineering at the Geometric Systems Lab, Arizona State University.', link: 'https://gsl.lab.asu.edu/' },
     { id: 'radius', kind: 'place', label: 'RadiusAI', when: 'Summer 2022', text: 'Computer Vision Intern working on retail product scanning and self-checkout.' },
     { id: 'zendar', kind: 'place', label: 'Zendar', when: 'Summer 2023', text: 'Machine Learning Research Intern on the radar perception stack.' },
     { id: 'plus', kind: 'place', label: 'PlusAI', when: 'Summer 2024', text: 'Perception Research Intern working on autonomous trucks.' },
-    { id: 'vw', kind: 'place', now: true, label: 'Volkswagen', title: 'Volkswagen Group of America, IECC', when: 'AI Engineer · Mar 2025 – now · Belmont, CA', text: 'This is where I am now: the Innovation and Engineering Center California. Two tracks: post-training an end-to-end driving model, and a multimodal agentic framework for HMI testing.', link: 'https://vwiecc.com/' },
+    { id: 'vw', kind: 'place', now: true, label: 'Volkswagen', title: 'Volkswagen Group of America, IECC', when: 'AI Research Engineer · Mar 2025 – now · Belmont, CA', text: 'This is where I am now: the Innovation and Engineering Center California. Two tracks: post-training an end-to-end driving model for L4 autonomy, and end-to-end GUI agents for infotainment testing.', link: 'https://vwiecc.com/' },
     // papers
     { id: 'p_isbi', kind: 'paper', c: 'geo', label: 'Brain-network topology', when: 'ISBI 2020', title: 'A Univariate Persistent Brain Network Feature Based on the Aggregated Cost of Cycles', text: 'Persistent-homology features from nested filtrations of brain networks.', link: 'https://doi.org/10.1109/ISBI45749.2020.9098716' },
-    { id: 'p_isbi24', kind: 'paper', c: 'geo', label: 'Graph attention pretraining', when: 'ISBI 2024', title: 'Pre-Training Graph Attention Convolution for Brain Structural Imaging Biomarker Analysis', text: 'Pretrained graph attention convolution on brain structure meshes for Alzheimer’s pathology identification.', link: 'https://doi.org/10.1109/ISBI56570.2024.10635797' },
     { id: 'p_retina', kind: 'paper', c: 'per', label: 'Retinal enhancement', when: 'ISBI 2023', title: 'Optimal Transport Guided Unsupervised Learning for Enhancing Low-Quality Retinal Images', text: 'Unsupervised, optimal-transport-guided enhancement of low-quality retinal images.', link: 'https://arxiv.org/abs/2302.02991' },
-    { id: 'p_hippo', kind: 'paper', c: 'geo', label: 'Hippocampus shape analysis', when: 'IPRIA 2017', title: 'Shape Analysis of Hippocampus in Temporal Lobe Epilepsy Using Signed Poisson Mapping', text: 'Hippocampal shape analysis for lateralizing temporal lobe epilepsy: my first work on brain geometry.', link: 'https://doi.org/10.1109/PRIA.2017.7983030' },
     { id: 'p_aniso', kind: 'paper', c: 'geo', label: 'Shape correspondence', when: 'WACV 2023', title: 'Anisotropic Multi-Scale Graph Convolutional Network for Dense Shape Correspondence', text: 'Dense correspondence between 3D shapes that holds up across mesh discretizations.', link: 'https://arxiv.org/abs/2210.09466' },
-    { id: 'p_tet', kind: 'paper', c: 'geo', label: 'TetCNN', featured: true, when: 'IPMI 2023, oral', title: 'TetCNN: Convolutional Neural Networks on Tetrahedral Meshes', text: 'Convolutions on large tetrahedral meshes using the volumetric Laplace-Beltrami operator, applied to Alzheimer’s disease.', link: 'https://arxiv.org/abs/2302.03830' },
+    { id: 'p_tet', kind: 'paper', c: 'geo', label: 'TetCNN', featured: true, when: 'IPMI 2023, oral', title: 'TetCNN: Convolutional Neural Networks on Tetrahedral Meshes', text: 'Convolutions on large tetrahedral meshes using the volumetric Laplace-Beltrami operator.', link: 'https://arxiv.org/abs/2302.03830' },
     { id: 'p_otre', kind: 'paper', c: 'per', label: 'OTRE', when: 'IPMI 2023', title: 'OTRE: Optimal Transport Guided Unpaired Image-to-Image Translation', text: 'Optimal-transport-guided unpaired image translation for enhancing low-quality retinal images.', link: 'https://arxiv.org/abs/2302.03003' },
     { id: 'p_selfreg', kind: 'paper', c: 'per', label: 'SelfReg-UNet', when: 'MICCAI 2024', title: 'SelfReg-UNet: Self-Regularized UNet for Medical Image Segmentation', text: 'Regularizing UNet features for better medical image segmentation.', link: 'https://arxiv.org/abs/2406.14896' },
     { id: 'p_amg', kind: 'paper', c: 'geo', label: 'AMG video generation', when: 'arXiv 2024', title: 'AMG: Avatar Motion Guided Video Generation', text: 'Human video generation guided by 3D avatar motion.', link: 'https://arxiv.org/abs/2409.01502' },
     { id: 'p_recipe', kind: 'paper', c: 'geo', label: 'Mesh transformers', featured: true, when: 'WACV 2025', title: 'A Recipe for Geometry-Aware 3D Mesh Transformers', text: 'Which tokenization and structural embeddings make transformers work on meshes.', link: 'https://arxiv.org/abs/2411.00164' },
-    { id: 'p_alz', kind: 'paper', c: 'geo', label: 'Alzheimer’s on tet-meshes', when: 'IPMI 2025', title: 'Enhancing Alzheimer’s Diagnosis via Graph CNNs on Tetrahedral Meshes', text: 'Graph CNNs on tetrahedral brain meshes, with anatomical landmarks, for Alzheimer’s diagnosis. Co-first author.', link: 'https://arxiv.org/abs/2503.05031' },
     { id: 'p_hier', kind: 'paper', c: 'geo', label: 'Hierarchical mesh transformers', when: 'arXiv 2026', title: 'Hierarchical Mesh Transformers with Topology-Guided Pretraining', text: 'Hierarchical transformer on adaptive tree partitions of volumetric and surface meshes, with topology-guided pretraining for brain-structure analysis. Co-first author.', link: 'https://arxiv.org/abs/2604.05215' },
     { id: 'p_oct', kind: 'paper', c: 'geo', label: 'OctEncoder', featured: true, when: 'Under review', title: 'OctEncoder: Simplex-Aware Octree Transformer Pretraining for Heterogeneous Medical Meshes', text: 'Octree-guided transformer with masked-autoencoder pretraining that works on both tetrahedral and triangular meshes, at much lower compute than earlier mesh models.' },
     // projects
@@ -573,21 +557,21 @@
     { id: 'autolabel', kind: 'project', c: 'per', label: 'Radar auto-labeling', when: 'Zendar, 2023', text: 'Labels for radar point clouds, transferred from LiDAR segmentation.' },
     { id: 'fusion', kind: 'project', c: 'per', label: 'Camera-radar fusion', when: 'PlusAI, 2024', text: '3D detection that holds up at night and in bad weather, with its multi-sensor labeling pipeline.' },
     { id: 'occ', kind: 'project', c: 'per', label: 'Occupancy', when: 'PlusAI, 2024', text: 'Dense occupancy prediction on the detection backbone for autonomous trucks.' },
-    { id: 'vla', kind: 'project', c: 'per', label: 'Driving VLA', featured: true, when: 'Volkswagen, 2025 – now', title: 'Vision-language-action model for end-to-end driving', now: true, text: 'Volkswagen’s in-house VLA driving policy, which maps camera input and language context directly to driving actions.' },
-    { id: 'rldrive', kind: 'project', c: 'rl', label: 'Reinforcement-learning post-training', short: 'Post-training', featured: true, when: 'Volkswagen, 2025 – now', title: 'Reinforcement-learning post-training of the driving policy', now: true, text: 'I lead this stage: optimizing the imitation-trained policy directly for closed-loop driving outcomes, especially in rare, safety-critical scenarios.' },
+    { id: 'vla', kind: 'project', c: 'per', label: 'Driving VLA', featured: true, when: 'Volkswagen, 2025 – now', title: 'Vision-language-action model for L4 end-to-end driving', now: true, text: 'Volkswagen’s in-house VLA driving policy for Level 4 autonomy, mapping camera input and language context directly to driving actions.' },
+    { id: 'rldrive', kind: 'project', c: 'rl', label: 'Driving post-training', short: 'Post-training', featured: true, when: 'Volkswagen, 2025 – now', title: 'Reinforcement-learning post-training of the driving policy', now: true, text: 'I lead this stage: optimizing the imitation-trained policy directly for closed-loop driving outcomes, especially in rare, safety-critical scenarios.' },
     { id: 'drivedata', kind: 'project', c: 'rl', label: 'Data curation and fine-tuning', short: 'Data and fine-tuning', now: true, when: 'Volkswagen, 2025 – now', title: 'Driving data curation and supervised fine-tuning', text: 'Curating driving data and contributing to the supervised fine-tuning stage that precedes reinforcement learning.' },
     { id: 'gs', kind: 'project', c: 'geo', label: 'Gaussian Splatting sim', featured: true, when: 'Volkswagen, 2025 – now', title: 'Closed-loop simulation from real drives', now: true, text: 'Reconstructing real drives as photorealistic multi-sensor 3D scenes with Gaussian Splatting, so driving policies can be evaluated in closed loop.' },
-    { id: 'gui', kind: 'project', c: 'ag', label: 'HMI testing agents', featured: true, now: true, when: 'Volkswagen, 2025 – now', title: 'Multimodal agentic framework for HMI testing', text: 'Agents that test in-vehicle HMI software the way a test engineer would: read the screen, plan the next step, act, and check the result. Used across several Volkswagen Group brands.' },
-    { id: 'harness', kind: 'project', c: 'ag', label: 'Harness and context engineering', now: true, when: 'Volkswagen, 2025 – now', text: 'What each agent sees, keeps, and passes on, so long multi-step test flows stay on track.' },
-    { id: 'ground', kind: 'project', c: 'rl', label: 'Vision-language model adaptation', short: 'Model adaptation', now: true, when: 'Volkswagen, 2025 – now', text: 'Adapting vision-language models to understand and operate in-vehicle interfaces.' },
+    { id: 'gui', kind: 'project', c: 'ag', label: 'GUI testing agents', featured: true, now: true, when: 'Volkswagen, 2025 – now', title: 'End-to-end GUI agents for infotainment testing', text: 'Agents that test in-vehicle infotainment software the way a test engineer would: observe the screen, plan and ground the next action, act through MCP tools, and verify. Used across several Volkswagen Group brands.' },
+    { id: 'harness', kind: 'project', c: 'ag', label: 'MCP and context engineering', now: true, when: 'Volkswagen, 2025 – now', text: 'MCP tools that let the agent act on the device, and context engineering: what the model sees at each step, so long multi-step tests stay on track.' },
+    { id: 'ground', kind: 'project', c: 'rl', label: 'End-to-end GUI model', short: 'GUI model', now: true, when: 'Volkswagen, 2025 – now', text: 'A single vision-language model that plans each step and grounds it to a location on the screen.' },
     { id: 'hmidata', kind: 'project', c: 'ag', label: 'Data and evaluation', now: true, when: 'Volkswagen, 2025 – now', text: 'The data and evaluation that measure whether the agents find the right element and finish multi-step tasks.' },
-    { id: 'serve', kind: 'project', c: 'ag', label: 'Efficient serving', now: true, when: 'Volkswagen, 2025 – now', text: 'Making the models fast enough for interactive, on-device testing.' },
+    { id: 'serve', kind: 'project', c: 'ag', label: 'Inference optimization', now: true, when: 'Volkswagen, 2025 – now', text: 'Caching and adaptive input resolution so the agents run at interactive speed.' },
   ];
   const E = [
     ['p_isbi','geo'],['p_isbi','asu'], ['p_aniso','geo'],['p_aniso','asu'], ['p_tet','geo'],['p_tet','asu'],
     ['p_otre','asu'],['p_otre','per'], ['p_selfreg','asu'],['p_selfreg','per'], ['p_amg','asu'],['p_amg','geo'],
-    ['p_recipe','geo'],['p_recipe','asu'], ['p_alz','geo'],['p_alz','asu'],['p_alz','p_tet'], ['p_hier','geo'],['p_hier','asu'],['p_hier','p_recipe'],
-    ['p_isbi24','geo'],['p_isbi24','asu'],['p_isbi24','p_tet'], ['p_retina','per'],['p_retina','asu'],['p_retina','p_otre'], ['p_hippo','geo'],
+    ['p_recipe','geo'],['p_recipe','asu'], ['p_hier','geo'],['p_hier','asu'],['p_hier','p_recipe'],
+    ['p_retina','per'],['p_retina','asu'],['p_retina','p_otre'],
     ['drivedata','rl'],['drivedata','vla'],['drivedata','rldrive'],['drivedata','vw'],
     ['p_oct','geo'],['p_oct','asu'],['p_oct','p_hier'],['p_oct','p_tet'],['p_oct','p_recipe'],
     ['scan','per'],['scan','geo'],['scan','radius'], ['mv','per'],['mv','radius'],
@@ -615,7 +599,7 @@
 
   let W = wrap.clientWidth, H = wrap.clientHeight;
   // Anchors (fractions of the stage) keep the layout readable and stable between visits.
-  const ANCH = { geo: [.25, .42], per: [.58, .36], rl: [.70, .70], ag: [.40, .78], asu: [.14, .70], radius: [.43, .13], zendar: [.66, .11], plus: [.86, .22], vw: [.62, .58] };
+  const ANCH = { geo: [.25, .42], per: [.58, .36], rl: [.70, .70], ag: [.40, .78], asu: [.14, .70], radius: [.43, .13], zendar: [.66, .11], plus: [.86, .22], vw: [.50, .60] };
   N.forEach((n, i) => {
     const a = ANCH[n.id];
     n.x = a ? a[0] * W : W / 2 + Math.cos(i * 2.4) * W * .3;
